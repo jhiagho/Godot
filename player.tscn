@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://kxhe2sfl02oh"]
+
+[ext_resource type="Script" uid="uid://cl4iydryq6keu" path="res://Scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://30rutco6h4de" path="res://Assests/Texturas/SpriteSheet/GuereiroMedieval.png" id="2_i3pqv"]
+[ext_resource type="Script" uid="uid://bx8ouwiqw76yb" path="res://Scripts/weapon.gd" id="3_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://dpw8nc0rv4bgv" path="res://Assests/cenas/projectile.tscn" id="4_hqtel"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a35id"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(567, 0, 81, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(94, 0, 94, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(178, 0, 89, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(255, 0, 85, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(332, 0, 83, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(410, 0, 82, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jxqw"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(486, 0, 81, 245)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_exq4a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a35id")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3pqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqtel")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sweqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hs0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onrkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jxqw")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l25ea"]
+radius = 33.0
+height = 126.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_odb77"]
+radius = 28.333332
+height = 123.33333
+
+[node name="Player" type="CharacterBody2D" unique_id=154640580]
+z_index = 5
+scale = Vector2(0.6, 0.6)
+script = ExtResource("1_onrkg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=839678436]
+sprite_frames = SubResource("SpriteFrames_exq4a")
+animation = &"walk"
+autoplay = "idle"
+frame = 5
+frame_progress = 0.19881956
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=353508291]
+position = Vector2(0, 46)
+shape = SubResource("CapsuleShape2D_l25ea")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1069694082]
+position = Vector2(0, -8.333333)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=850443074]
+position = Vector2(2.3841858e-07, 55)
+shape = SubResource("CapsuleShape2D_odb77")
+debug_color = Color(0.6516384, 0.51579267, 0.17112777, 0.41960785)
+
+[node name="Weapon" type="Node2D" parent="." unique_id=195437776]
+position = Vector2(35, 66.66667)
+rotation = -1.5709006
+script = ExtResource("3_i3pqv")
+projectile_scene = ExtResource("4_hqtel")
+
+[node name="DamegeNumber" type="Node2D" parent="." unique_id=2071470313]
+position = Vector2(0, -63.333332)

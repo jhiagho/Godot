@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b6od6hy5jx3hr"]
+
+[ext_resource type="Texture2D" uid="uid://bb2qaca2ocd0k" path="res://Assests/Texturas/Remove Background Image (1).png" id="1_ko5e0"]
+[ext_resource type="Script" uid="uid://b0am6mk5l7nfq" path="res://Assests/cenas/heal_item.gd" id="1_vgicf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgicf"]
+size = Vector2(28, 30)
+
+[node name="HealItem" type="Area2D" unique_id=197971966]
+collision_layer = 0
+script = ExtResource("1_vgicf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1398072621]
+position = Vector2(1, 1.4305115e-06)
+scale = Vector2(0.21022728, 0.20833334)
+texture = ExtResource("1_ko5e0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=521758589]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_vgicf")

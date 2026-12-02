@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dv1t7fs4uduqt"]
+
+[ext_resource type="Script" uid="uid://rrivbhesdka0" path="res://Scripts/enemy.gd" id="1_nl3fk"]
+[ext_resource type="Texture2D" uid="uid://bwgh5eslleoyd" path="res://Assests/Texturas/SpriteSheet/SlimeVerde.png" id="2_3jr3r"]
+[ext_resource type="PackedScene" uid="uid://dhapu62xcyhl" path="res://Assests/cenas/coin.tscn" id="2_i3hgs"]
+[ext_resource type="PackedScene" uid="uid://b6od6hy5jx3hr" path="res://Assests/cenas/heal_item.tscn" id="3_i3hgs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3hgs"]
+atlas = ExtResource("2_3jr3r")
+region = Rect2(0, 0, 172, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6i8l0"]
+atlas = ExtResource("2_3jr3r")
+region = Rect2(688, 0, 172, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ct7nw"]
+atlas = ExtResource("2_3jr3r")
+region = Rect2(172, 0, 172, 110)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_odb77"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3hgs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6i8l0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ct7nw")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v26f3"]
+radius = 34.0147
+
+[node name="Enemy" type="CharacterBody2D" unique_id=282138835]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_nl3fk")
+max_health = 5
+coin_scene = ExtResource("2_i3hgs")
+heal_scene = ExtResource("3_i3hgs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=49035799]
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_odb77")
+animation = &"walk"
+frame_progress = 0.66228044
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1906725071]
+position = Vector2(17, 0)
+shape = SubResource("CircleShape2D_v26f3")
+
+[node name="DamageNumbersOrigin" type="Node2D" parent="." unique_id=728216719]
+position = Vector2(21, -53)

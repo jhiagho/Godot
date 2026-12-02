@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dpw8nc0rv4bgv"]
+
+[ext_resource type="Script" uid="uid://b22ufx5skrk4b" path="res://Scripts/projectile.gd" id="1_najjk"]
+[ext_resource type="Texture2D" uid="uid://dh6g06ajjo3iu" path="res://Assests/Texturas/simple arrow.png" id="2_g78rl"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sweqy"]
+radius = 6.0
+height = 12.0
+
+[node name="Projectile" type="Area2D" unique_id=1242698172]
+scale = Vector2(3, 3)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_najjk")
+speed = 400.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1686935934]
+rotation = -1.5851554
+scale = Vector2(1, 0.9375)
+texture = ExtResource("2_g78rl")
+offset = Vector2(0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1567147198]
+shape = SubResource("CapsuleShape2D_sweqy")

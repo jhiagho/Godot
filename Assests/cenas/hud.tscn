@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://b00u48jfcu2df"]
+
+[ext_resource type="Script" uid="uid://nv1emy5jx6yy" path="res://Scripts/utilits/hud.gd" id="1_a661y"]
+[ext_resource type="Texture2D" uid="uid://cgylwf0mx0qbn" path="res://Assests/Texturas/HUD do sistema/hud_frame.png" id="2_g0xn3"]
+[ext_resource type="Texture2D" uid="uid://cvwd1l544ejdq" path="res://Assests/Texturas/HUD do sistema/lv_plate.png" id="3_ag3r2"]
+[ext_resource type="Texture2D" uid="uid://clbqf50fltqm3" path="res://Assests/Texturas/HUD do sistema/sword_icon.png" id="3_du88q"]
+[ext_resource type="Texture2D" uid="uid://da7ogyoriguw4" path="res://Assests/Texturas/HUD do sistema/hp_fill.png" id="4_du88q"]
+[ext_resource type="Texture2D" uid="uid://dccm53ejd1k3k" path="res://Assests/Texturas/HUD do sistema/xp_fill.png" id="5_awfke"]
+[ext_resource type="Texture2D" uid="uid://bv3jgmcqy5bfy" path="res://Assests/Texturas/HUD do sistema/coin_panel.png" id="6_d4og3"]
+
+[sub_resource type="SystemFont" id="SystemFont_du88q"]
+font_italic = true
+subpixel_positioning = 0
+
+[node name="HUD" type="CanvasLayer" unique_id=2125919562 node_paths=PackedStringArray("health_bar", "xp_bar", "coin_label", "level_label", "health_label")]
+script = ExtResource("1_a661y")
+health_bar = NodePath("HealthBar")
+xp_bar = NodePath("XPBar")
+coin_label = NodePath("CoinLabel")
+level_label = NodePath("LevelLabel")
+health_label = NodePath("HealthLabel")
+
+[node name="Frame" type="TextureRect" parent="." unique_id=1779102856]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_g0xn3")
+
+[node name="CharIcon" type="TextureRect" parent="." unique_id=1901186642]
+offset_left = 17.0
+offset_top = 16.0
+offset_right = 77.0
+offset_bottom = 80.0
+texture = ExtResource("3_du88q")
+
+[node name="LvPlate" type="TextureRect" parent="." unique_id=1781314122]
+offset_left = 22.0
+offset_top = -1.0
+offset_right = 72.0
+offset_bottom = 19.0
+texture = ExtResource("3_ag3r2")
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1160765717]
+offset_left = 123.0
+offset_top = 18.0
+offset_right = 304.0
+offset_bottom = 41.0
+texture_progress = ExtResource("4_du88q")
+
+[node name="XPBar" type="TextureProgressBar" parent="." unique_id=1773907693]
+offset_left = 125.0
+offset_top = 61.0
+offset_right = 274.0
+offset_bottom = 76.0
+texture_progress = ExtResource("5_awfke")
+
+[node name="LevelLabel" type="Label" parent="." unique_id=861109347]
+offset_left = 26.0
+offset_right = 69.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(0.9098039, 0.85490197, 0.74509805, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinPanel" type="TextureRect" parent="." unique_id=1504306204]
+offset_left = 1121.0
+offset_top = 16.0
+offset_right = 1161.0
+offset_bottom = 56.0
+texture = ExtResource("6_d4og3")
+
+[node name="CoinLabel" type="Label" parent="." unique_id=1878678573]
+offset_left = 1169.0
+offset_top = 28.0
+offset_right = 1248.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HealthLabel" type="Label" parent="." unique_id=1164714172]
+offset_left = 232.0
+offset_top = 18.0
+offset_right = 272.0
+offset_bottom = 41.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_du88q")
+theme_override_font_sizes/font_size = 16
+uppercase = true
